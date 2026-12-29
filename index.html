@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Venn Diagram Maker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <div class="header-inner">
+        <div>
+            <h1>Venn Diagram Maker</h1>
+            <p>Explore sets, intersections and their relationships.</p>
+        </div>
+        <span class="version">EXPERIMENT 01</span>
+    </div>
+</header>
+
+<main>
+
+    <section class="toolbar">
+        <div class="control-group">
+            <label for="waveCount">Number of sets</label>
+            <input
+                type="range"
+                id="waveCount"
+                min="2"
+                max="6"
+                value="2"
+            >
+            <strong id="waveValue">2</strong>
+        </div>
+
+        <div class="summary">
+            <div>
+                <span>Possible combinations</span>
+                <strong id="combinationCount">4</strong>
+            </div>
+
+            <div>
+                <span>Connected regions</span>
+                <strong id="regionCount">4</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="workspace">
+
+        <div class="canvas-heading">
+            <div>
+                <h2>Diagram</h2>
+                <p>Hover over a region to explore its membership.</p>
+            </div>
+            <span class="canvas-hint">INTERACTIVE CANVAS</span>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="diagram"></canvas>
+
+            <div class="hover-info" id="hoverInfo">
+                Select a region to explore it
+            </div>
+        </div>
+
+    </section>
+
+    <section class="region-section">
+
+        <div class="section-heading">
+            <div>
+                <h2>Region definitions</h2>
+                <p>Mathematical descriptions of each connected region.</p>
+            </div>
+        </div>
+
+        <div id="regionLegend" class="region-list"></div>
+
+    </section>
+
+    <footer>
+        <p>
+            An exploration of trigonometric Venn diagram constructions.
+        </p>
+    </footer>
+
+</main>
+
+<script src="script.js"></script>
+
+</body>
+</html>

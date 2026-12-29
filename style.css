@@ -1,0 +1,276 @@
+
+:root {
+    --background: #f5f6f8;
+    --surface: #ffffff;
+    --text: #202938;
+    --muted: #7b8492;
+    --border: #e4e7ec;
+    --accent: #386ba5;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+}
+
+.site-header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+    max-width: 1250px;
+    margin: auto;
+    padding: 27px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+h1, h2, p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: 25px;
+    margin-bottom: 7px;
+    letter-spacing: -0.7px;
+}
+
+.header-inner p,
+.workspace p,
+.section-heading p {
+    color: var(--muted);
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.version, .canvas-hint {
+    font-size: 10px;
+    letter-spacing: 1.2px;
+    color: var(--muted);
+    font-weight: 700;
+}
+
+main {
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 0 30px;
+}
+
+.toolbar {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 19px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-bottom: 28px;
+}
+
+.control-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.control-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+input[type="range"] {
+    width: 145px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+.control-group strong {
+    min-width: 20px;
+    font-size: 15px;
+}
+
+.summary {
+    display: flex;
+    gap: 35px;
+}
+
+.summary div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.summary span {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.summary strong {
+    font-size: 19px;
+}
+
+.workspace {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+}
+
+.canvas-heading,
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+h2 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.canvas-container {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fbfcfe;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: clamp(380px, 62vh, 680px);
+    cursor: crosshair;
+    touch-action: pan-y;
+}
+
+.hover-info {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 9px 13px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text);
+    font-size: 12px;
+    pointer-events: none;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.region-section {
+    margin-top: 30px;
+}
+
+.region-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 12px;
+}
+
+.region-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+}
+
+.region-card:hover,
+.region-card.active {
+    border-color: var(--accent);
+    background: #f7faff;
+}
+
+.region-card strong {
+    display: block;
+    font-size: 16px;
+    margin-bottom: 6px;
+}
+
+.region-card span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.region-card small {
+    display: block;
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+footer {
+    text-align: center;
+    margin: 35px 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+@media (max-width: 650px) {
+
+    .header-inner {
+        padding: 22px 18px;
+    }
+
+    .version {
+        display: none;
+    }
+
+    main {
+        padding: 0 12px;
+        margin: 18px auto;
+    }
+
+    .toolbar {
+        padding: 16px;
+        align-items: flex-start;
+    }
+
+    .control-group {
+        width: 100%;
+    }
+
+    input[type="range"] {
+        flex: 1;
+        min-width: 60px;
+    }
+
+    .summary {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .workspace {
+        padding: 12px;
+    }
+
+    canvas {
+        height: 55vh;
+        min-height: 340px;
+    }
+
+    .canvas-hint {
+        display: none;
+    }
+
+    .region-list {
+        grid-template-columns: 1fr;
+    }
+}
